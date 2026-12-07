@@ -47,11 +47,14 @@ export function ProfileForm() {
   const [emailChangePending, setEmailChangePending] = useState(false);
 
   // Seed form state once the profile loads.
-  useEffect(() => {
-    if (!profile) return;
-    setFullName(profile.full_name ?? '');
-    setEmail(profile.email ?? '');
-  }, [profile]);
+  const [previousProfile, setPreviousProfile] = useState<typeof profile>(null);
+  if (previousProfile !== profile) {
+    setPreviousProfile(profile);
+    if (profile) {
+      setFullName(profile.full_name ?? '');
+      setEmail(profile.email ?? '');
+    }
+  }
 
   // Cleanup object URLs to avoid leaks.
   useEffect(() => {

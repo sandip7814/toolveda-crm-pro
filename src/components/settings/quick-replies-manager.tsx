@@ -62,6 +62,8 @@ export function QuickRepliesManager() {
   }, []);
 
   useEffect(() => {
+    // Start external quick-reply list request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

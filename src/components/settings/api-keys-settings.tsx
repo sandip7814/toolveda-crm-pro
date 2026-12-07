@@ -97,6 +97,8 @@ export function ApiKeysSettings() {
   }, []);
 
   useEffect(() => {
+    // Start the external API key metadata request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

@@ -14,6 +14,7 @@
  */
 
 export const THEME_IDS = [
+  "toolveda",
   "violet",
   "emerald",
   "cobalt",
@@ -23,7 +24,7 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = "violet";
+export const DEFAULT_THEME: ThemeId = "toolveda";
 
 export const STORAGE_KEY = "wacrm.theme";
 
@@ -67,6 +68,12 @@ export interface ThemeMeta {
 }
 
 export const THEMES: ReadonlyArray<ThemeMeta> = [
+  {
+    id: "toolveda",
+    name: "ToolVeda",
+    tagline: "Official ToolVeda lime and black.",
+    swatch: "#B8ED35",
+  },
   {
     id: "violet",
     name: "Violet",

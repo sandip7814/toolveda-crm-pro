@@ -71,7 +71,19 @@ export function ContactForm({
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [loadingTags, setLoadingTags] = useState(false);
 
-  useEffect(() => {
+  async function fetchTags() {
+    setLoadingTags(true);
+    const { data } = await supabase
+      .from('tags')
+      .select('*')
+      .order('name');
+    if (data) setTags(data);
+    setLoadingTags(false);
+  }
+
+  const [previousDialog, setPreviousDialog] = useState({ open: false, contact });
+  if (previousDialog.open !== open || previousDialog.contact !== contact) {
+    setPreviousDialog({ open, contact });
     if (open) {
       setName(contact?.name ?? '');
       setPhone(contact?.phone ?? '');
@@ -79,6 +91,13 @@ export function ContactForm({
       setCompany(contact?.company ?? '');
       setSelectedTagIds(contactTags.map((ct) => ct.tag_id));
       setDupMatch(null);
+    }
+  }
+
+  useEffect(() => {
+    if (open) {
+      // Start loading the external tag list when the dialog opens.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchTags();
     }
   }, [open, contact]);
@@ -103,16 +122,6 @@ export function ContactForm({
     } finally {
       setCheckingDup(false);
     }
-  }
-
-  async function fetchTags() {
-    setLoadingTags(true);
-    const { data } = await supabase
-      .from('tags')
-      .select('*')
-      .order('name');
-    if (data) setTags(data);
-    setLoadingTags(false);
   }
 
   function toggleTag(tagId: string) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Coins, Loader2 } from "lucide-react";
 
@@ -44,9 +44,11 @@ export function DealsSettings() {
 
   // Keep the select in sync once the profile (and its account default)
   // resolves, and after a save round-trips through refreshProfile.
-  useEffect(() => {
+  const [previousCurrency, setPreviousCurrency] = useState(defaultCurrency);
+  if (previousCurrency !== defaultCurrency) {
+    setPreviousCurrency(defaultCurrency);
     setSelected(defaultCurrency);
-  }, [defaultCurrency]);
+  }
 
   const dirty = selected !== defaultCurrency;
 

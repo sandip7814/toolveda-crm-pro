@@ -177,6 +177,8 @@ export function MembersTab() {
   }, [canManageMembers, t]);
 
   useEffect(() => {
+    // Start external member-list requests.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadEverything();
   }, [loadEverything]);
 

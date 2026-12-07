@@ -173,6 +173,39 @@ html[data-theme="violet"] {
   --sidebar-ring: oklch(0.526 0.247 293);
 }
 
+html[data-theme="toolveda"] {
+  --primary: #B8ED35;
+  --primary-foreground: #10120E;
+  --primary-hover: #C9F264;
+  --primary-soft: rgb(184 237 53 / 0.12);
+  --primary-soft-2: rgb(184 237 53 / 0.22);
+  --ring: #B8ED35;
+  --chart-1: #B8ED35;
+  --sidebar-primary: #B8ED35;
+  --sidebar-primary-foreground: #10120E;
+  --sidebar-ring: #B8ED35;
+}
+
+html[data-theme="toolveda"][data-mode="dark"] {
+  --background: #10120E;
+  --foreground: #F4F5EF;
+  --card-foreground: #FFFFFF;
+  --sidebar-foreground: #F4F5EF;
+}
+
+html[data-theme="toolveda"][data-mode="light"] {
+  --background: #F4F5EF;
+  --card: #FFFFFF;
+  --foreground: #10120E;
+  --primary: #426011;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #354E0D;
+  --ring: #426011;
+  --sidebar-primary: #426011;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-ring: #426011;
+}
+
 html[data-theme="emerald"] {
   --primary: oklch(0.62 0.16 162);
   --primary-foreground: oklch(0.16 0.02 162);

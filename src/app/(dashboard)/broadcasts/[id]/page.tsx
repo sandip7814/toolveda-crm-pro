@@ -200,6 +200,8 @@ export default function BroadcastDetailPage() {
   }, [broadcastId, t]);
 
   useEffect(() => {
+    // Refresh the external broadcast data and its loading state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData();
   }, [fetchData]);
 

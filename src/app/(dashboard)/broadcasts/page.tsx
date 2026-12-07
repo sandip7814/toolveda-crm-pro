@@ -88,6 +88,8 @@ export default function BroadcastsPage() {
   }
 
   useEffect(() => {
+    // Initial network load updates the loading state before awaiting the response.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchBroadcasts();
   }, []);
 

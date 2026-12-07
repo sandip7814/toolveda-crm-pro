@@ -186,6 +186,8 @@ export function ContactDetailView({
 
   useEffect(() => {
     if (open && contactId) {
+      // Start external contact queries and show loading state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchContact();
       fetchTags();
       fetchNotes();

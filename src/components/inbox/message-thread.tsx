@@ -436,10 +436,7 @@ export function MessageThread({
   // refetches the rows without also tearing down and rebuilding the
   // realtime channel.
   useEffect(() => {
-    if (!conversationId) {
-      setReactions([]);
-      return;
-    }
+    if (!conversationId) return;
     const supabase = createClient();
     let cancelled = false;
 
@@ -536,9 +533,12 @@ export function MessageThread({
 
   // Clear any in-progress reply draft when the active conversation changes —
   // a quote pulled from conversation A shouldn't bleed into conversation B.
-  useEffect(() => {
+  const [previousConversation, setPreviousConversation] = useState(conversationId);
+  if (previousConversation !== conversationId) {
+    setPreviousConversation(conversationId);
     setReplyTo(null);
-  }, [conversationId]);
+    setReactions([]);
+  }
 
   // Reset the server-side unread_count to 0 whenever an unread count
   // surfaces on the active conversation — covers both (a) opening a
@@ -936,7 +936,7 @@ export function MessageThread({
         setReactions(snapshot);
       }
     },
-    [conversation, user?.id, t],
+    [conversation, user, t],
   );
 
   const handleAssignChange = useCallback(

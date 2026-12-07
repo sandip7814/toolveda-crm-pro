@@ -60,6 +60,8 @@ export function TagManager() {
   useEffect(() => {
     if (authLoading) return;
     if (!user || !accountId) {
+      // End loading when external authentication resolves without an account.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false);
       return;
     }

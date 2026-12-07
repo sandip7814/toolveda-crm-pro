@@ -84,6 +84,8 @@ function InboxPageInner() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(CONTACT_PANEL_STORAGE_KEY);
+      // Reconcile browser-only persisted preferences after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (stored !== null) setContactPanelOpen(stored === "true");
     } catch {
       // localStorage can throw in private-browsing / sandboxed contexts.

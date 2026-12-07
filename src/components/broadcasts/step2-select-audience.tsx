@@ -169,6 +169,8 @@ export function Step2SelectAudience({
   ]);
 
   useEffect(() => {
+    // Start the network audience estimate when filters change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchEstimatedCount();
   }, [fetchEstimatedCount]);
 
